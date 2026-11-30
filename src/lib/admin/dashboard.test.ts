@@ -275,6 +275,7 @@ describe("getAdminNavigation", () => {
         "Asociaciones",
         "Categorías",
         "Contenido",
+        "Patrocinadores",
         "Usuarios",
       ],
     );

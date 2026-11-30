@@ -100,11 +100,35 @@ export const siteContentBlocks = [
     },
   },
   {
+    key: "home_sponsors",
+    kind: "text",
+    label: "Agradecimiento a los patrocinadores",
+    location:
+      "Sobre el pie de todas las páginas públicas: el título y el texto de agradecimiento que acompañan los logos. Los logos se cambian en «Patrocinadores»; sin logos, la sección no se muestra.",
+    href: "/#patrocinadores",
+    title: {
+      label: "Título",
+      hint: "Corto. Por ejemplo, «Gracias a quienes nos acompañan».",
+      maxLength: 80,
+    },
+    content: {
+      label: "Agradecimiento",
+      hint: "Uno o dos párrafos cortos. Cada línea en blanco separa un párrafo.",
+      maxLength: 500,
+      multiline: true,
+    },
+    fallback: {
+      title: "Gracias a quienes nos acompañan",
+      content:
+        "Agradecemos a las instituciones y organizaciones que apoyan a la Alianza AROMA. Su acompañamiento hace posible que el trabajo de las mujeres productoras de La Macarena llegue a más personas.",
+    },
+  },
+  {
     key: "footer_about",
     kind: "text",
     label: "Pie de página",
     location:
-      "Al final de todas las páginas públicas, bajo el logo. Cada línea en blanco separa un párrafo; úsalo, por ejemplo, para agradecer a quienes apoyan la alianza.",
+      "Al final de todas las páginas públicas, bajo el logo. Cada línea en blanco separa un párrafo. El agradecimiento a los patrocinadores va en su propia sección, sobre el pie.",
     href: "/",
     title: null,
     content: {
@@ -116,7 +140,7 @@ export const siteContentBlocks = [
     fallback: {
       title: null,
       content:
-        "Productos de las organizaciones de mujeres que forman parte de la Alianza AROMA, en La Macarena, Meta.\n\nCon el apoyo de CORPOREFUGIO.",
+        "Productos de las organizaciones de mujeres que forman parte de la Alianza AROMA, en La Macarena, Meta.",
     },
   },
   {

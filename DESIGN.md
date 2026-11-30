@@ -512,6 +512,10 @@ Sección `#alianza` en vino tinto con letra crema. Foto del río Guayabero a su 
 
 Cierre sobre el suelo: pregunta en serif, una frase y «Escribir a la Alianza AROMA» con el estilo principal. Se oculta si la alianza no tiene número.
 
+### Agradecimiento a los patrocinadores (SponsorStrip)
+
+Sección `#patrocinadores` sobre el pie de todas las páginas públicas, en el suelo con regla fina arriba. Arriba, desde 1024 px en dos columnas (5 y 7 de 12), el título del bloque `home_sponsors` en serif grande a la izquierda y el agradecimiento a la derecha, en serif regular en tinta gastada; en celular, uno sobre otro. Debajo, los logos a todo el ancho. Los logos van directo sobre el suelo, sin caja, en una cuadrícula de 2 columnas (3 desde 640 px, 4 desde 1024 px), todos a la vista y sin movimiento automático; cada uno contenido sin recortar y centrado en su celda, de 80 px de alto (96 desde 640 px), para que logos anchos y altos pesen parecido. Se piden en su versión para fondo claro, en PNG transparente y sin márgenes. Con sitio web, el logo es un enlace que se abre en otra pestaña y baja al 75 % de opacidad en hover. Los logos, su orden y sus enlaces se administran en «Patrocinadores» (hasta 12). Sin logos, la sección no se muestra.
+
 ### Navigation
 
 - **Cabecera:** franja de utilidades (desde 768 px) y barra principal blanca pegada arriba, con línea de 1 px en reposo. Logo horizontal (112 px; 128 px desde 640 px; 144 px desde 768 px, que vuelve a 128 px al compactarse; símbolo bajo 480 px), «Productos», «Asociaciones» y «La alianza» centrados, y «Contactar a la alianza» (secundario) a la derecha desde 1024 px. Al desplazarse, la barra se compacta a 64 px y cambia la línea por una sombra suave (ver The Still Page Rule).

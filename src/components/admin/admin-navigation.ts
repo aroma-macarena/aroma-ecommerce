@@ -1,6 +1,7 @@
 import {
   Building2,
   FileText,
+  Handshake,
   LayoutDashboard,
   type LucideIcon,
   Package,
@@ -60,6 +61,13 @@ export const adminNavigationItems: AdminNavigationItem[] = [
     href: "/admin/content",
     label: "Contenido",
     icon: FileText,
+    roles: ["SUPER_ADMIN"],
+    available: true,
+  },
+  {
+    href: "/admin/sponsors",
+    label: "Patrocinadores",
+    icon: Handshake,
     roles: ["SUPER_ADMIN"],
     available: true,
   },
