@@ -43,6 +43,8 @@ export async function seedE2eDatabase(db: PgliteDatabase) {
     name: association.name,
     slug: association.slug,
     location: "La Macarena, Meta",
+    // Puts it on the directory's map.
+    zone: "el-billar",
     description: "Mujeres campesinas que cultivan café a orillas del río.",
     whatsappNumber: E2E_WHATSAPP_NUMBER,
   });

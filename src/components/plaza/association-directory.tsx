@@ -146,6 +146,18 @@ function AssociationDirectory({
     }
   };
 
+  // Closing a pinned zone on purpose also ends its preview: the pointer
+  // may still be on the cards or the marker, and without this the same
+  // zone would stay open as a preview.
+  const dismiss = () => {
+    clearTimeout(graceTimer.current);
+    setHovered(null);
+    setPinned(null);
+  };
+  // Set while Escape hands focus back to the marker, so that focus does
+  // not reopen the cards it just closed.
+  const restoringFocus = useRef(false);
+
   useEffect(() => () => clearTimeout(graceTimer.current), []);
 
   // The map's size in pixels and the marker size in use (36px from 640px,
@@ -208,6 +220,8 @@ function AssociationDirectory({
       if (target.closest(`#${PANEL_ID}, [aria-controls="${PANEL_ID}"]`)) {
         return;
       }
+      clearTimeout(graceTimer.current);
+      setHovered(null);
       setPinned(null);
     };
     document.addEventListener("pointerdown", onPointerDown);
@@ -217,8 +231,10 @@ function AssociationDirectory({
   const onMapKeyDown = (event: KeyboardEvent) => {
     if (event.key === "Escape" && pinned) {
       const marker = document.getElementById(`marcador-${pinned}`);
-      setPinned(null);
+      dismiss();
+      restoringFocus.current = true;
       marker?.focus();
+      restoringFocus.current = false;
     }
   };
 
@@ -301,13 +317,13 @@ function AssociationDirectory({
                       aria-expanded={pinned === zone.slug}
                       aria-controls={PANEL_ID}
                       onClick={() =>
-                        setPinned((current) =>
-                          current === zone.slug ? null : zone.slug,
-                        )
+                        pinned === zone.slug ? dismiss() : setPinned(zone.slug)
                       }
                       onMouseEnter={() => enterMarker(zone.slug)}
                       onMouseLeave={endPreview}
-                      onFocus={() => preview(zone.slug)}
+                      onFocus={() => {
+                        if (!restoringFocus.current) preview(zone.slug);
+                      }}
                       onBlur={() => preview(null)}
                       style={at(marker, fallback)}
                       className={cn(
@@ -343,7 +359,7 @@ function AssociationDirectory({
               marker={shown.marker}
               box={box}
               pinned={pinned === shown.zone.slug}
-              onClose={() => setPinned(null)}
+              onClose={dismiss}
               // Moving onto the preview keeps it open, so its links can be
               // reached with the pointer.
               onMouseEnter={() => preview(shown.zone.slug)}

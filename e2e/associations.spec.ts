@@ -37,3 +37,36 @@ test("a visitor goes from the directory to an association and its product", asyn
     page.getByRole("heading", { level: 1, name: product.name }),
   ).toBeVisible();
 });
+
+test.describe("the directory map", () => {
+  test.skip(
+    ({ isMobile }) => isMobile,
+    "The preview on hover exists only with a pointer.",
+  );
+
+  test("closing a pinned zone closes it, even with the pointer on its cards", async ({
+    page,
+  }) => {
+    await page.goto("/asociaciones");
+    const marker = page.getByRole("button", {
+      name: "Vereda El Billar: 1 asociación",
+    });
+    const panel = page.locator("#zona-seleccionada");
+
+    await marker.click();
+    await expect(marker).toHaveAttribute("aria-expanded", "true");
+    // As in Safari, where a click does not focus a button: no blur from the
+    // marker will clear the preview when focus moves to «Cerrar».
+    await marker.evaluate((element: HTMLElement) => element.blur());
+    await panel.hover();
+    await panel.getByRole("button", { name: "Cerrar" }).click();
+    await expect(panel).toBeHidden();
+
+    await marker.click();
+    await expect(panel).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(panel).toBeHidden();
+    await expect(marker).toBeFocused();
+    await expect(marker).toHaveAttribute("aria-expanded", "false");
+  });
+});
