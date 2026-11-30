@@ -1,6 +1,7 @@
 import {
   Building2,
   FileText,
+  Handshake,
   LayoutDashboard,
   type LucideIcon,
   Package,
@@ -64,6 +65,13 @@ export const adminNavigationItems: AdminNavigationItem[] = [
     available: true,
   },
   {
+    href: "/admin/sponsors",
+    label: "Patrocinadores",
+    icon: Handshake,
+    roles: ["SUPER_ADMIN"],
+    available: true,
+  },
+  {
     href: "/admin/users",
     label: "Usuarios",
     icon: Users,
@@ -74,6 +82,15 @@ export const adminNavigationItems: AdminNavigationItem[] = [
 
 export function getAdminNavigation(role: AdminRole) {
   return adminNavigationItems.filter((item) => item.roles.includes(role));
+}
+
+/** On phones, the first three destinations are tabs; the rest go under «Más». */
+export const ADMIN_TAB_COUNT = 3;
+
+export function isActiveAdminPath(pathname: string, href: string) {
+  return href === "/admin"
+    ? pathname === href
+    : pathname === href || pathname.startsWith(`${href}/`);
 }
 
 export const adminRoleLabels: Record<AdminRole, string> = {

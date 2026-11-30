@@ -6,6 +6,7 @@ import {
   ImageReductionError,
   type ReducedImage,
   reduceImage,
+  type ReduceImageOptions,
 } from "@/lib/image-reduction";
 
 export type ImageSelection =
@@ -36,7 +37,10 @@ export function formatFileSize(bytes: number) {
  * A photo chosen in a file input, reduced in the browser before upload, with
  * a preview URL that is released when replaced or unmounted.
  */
-export function useImageSelection(maxDimension?: number) {
+export function useImageSelection(
+  maxDimension?: number,
+  options?: ReduceImageOptions,
+) {
   const [selection, setSelection] = useState<ImageSelection>({
     status: "empty",
   });
@@ -71,7 +75,7 @@ export function useImageSelection(maxDimension?: number) {
     setSelection({ status: "preparing" });
 
     try {
-      const image = await reduceImage(file, maxDimension);
+      const image = await reduceImage(file, maxDimension, options);
 
       if (isStale()) {
         return;

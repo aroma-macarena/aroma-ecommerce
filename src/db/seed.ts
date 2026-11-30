@@ -9,6 +9,7 @@ import { productPresentationsTable as productPresentations } from "./schema/prod
 import { productsTable as products } from "./schema/products";
 import { profilesTable as profiles } from "./schema/profiles";
 import { siteContentTable as siteContent } from "./schema/siteContent";
+import { sponsorsTable as sponsors } from "./schema/sponsors";
 
 const tables = {
   associations,
@@ -18,6 +19,8 @@ const tables = {
   products,
   profiles,
   siteContent,
+  // Emptied, never seeded: logo keys would point to missing objects.
+  sponsors,
 };
 
 const ids = {

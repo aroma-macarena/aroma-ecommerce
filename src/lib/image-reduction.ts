@@ -25,6 +25,15 @@ function toBlob(canvas: HTMLCanvasElement, type: string) {
   );
 }
 
+export type ReduceImageOptions = {
+  /**
+   * Where the browser cannot encode WebP, keep PNG instead of falling back
+   * to JPEG, so a logo keeps its transparency rather than gaining a white
+   * box.
+   */
+  keepTransparency?: boolean;
+};
+
 /**
  * Redraws a photo at up to `maxDimension` px on its longest side (2000 by
  * default) and encodes it as
@@ -34,6 +43,7 @@ function toBlob(canvas: HTMLCanvasElement, type: string) {
 export async function reduceImage(
   source: File,
   maxDimension = PRODUCT_IMAGE_MAX_DIMENSION,
+  { keepTransparency = false }: ReduceImageOptions = {},
 ): Promise<ReducedImage> {
   if (source.size > MAX_SOURCE_BYTES) {
     throw new ImageReductionError("TOO_LARGE");
@@ -70,7 +80,9 @@ export async function reduceImage(
   let blob = await toBlob(canvas, "image/webp");
 
   // Browsers that cannot encode WebP return PNG; JPEG is smaller for photos.
-  if (!blob || blob.type !== "image/webp") {
+  if (keepTransparency && blob?.type !== "image/webp") {
+    blob = await toBlob(canvas, "image/png");
+  } else if (!blob || blob.type !== "image/webp") {
     context.globalCompositeOperation = "destination-over";
     context.fillStyle = "#ffffff";
     context.fillRect(0, 0, width, height);
@@ -83,7 +95,12 @@ export async function reduceImage(
     throw new ImageReductionError("UNREADABLE");
   }
 
-  const extension = blob.type === "image/webp" ? "webp" : "jpg";
+  const extension =
+    blob.type === "image/webp"
+      ? "webp"
+      : blob.type === "image/png"
+        ? "png"
+        : "jpg";
   const name = `${source.name.replace(/\.[^.]+$/, "") || "imagen"}.${extension}`;
 
   return {
