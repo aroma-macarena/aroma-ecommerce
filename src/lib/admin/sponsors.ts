@@ -3,6 +3,7 @@ import { eq, inArray, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { sponsorsTable as sponsors } from "@/db/schema/sponsors";
 import { displayOrderByPosition, moveInOrder } from "@/lib/admin/display-order";
+import { withRowLock } from "@/lib/admin/product-lock";
 import {
   parseSponsor,
   type SponsorFieldErrors,
@@ -85,29 +86,40 @@ export async function createSponsor(
   let inserted: { id: string }[];
 
   try {
-    inserted = await db
-      .insert(sponsors)
-      .select(
-        db
-          // Insert from select needs every column, in table order.
-          .select({
-            id: sql<string>`gen_random_uuid()`.as("id"),
-            name: sql<string>`${parsed.data.name}`.as("name"),
-            objectKey: sql<string>`${objectKey}`.as("object_key"),
-            websiteUrl: sql<string | null>`${parsed.data.websiteUrl}`.as(
-              "website_url",
-            ),
-            displayOrder:
-              sql<number>`coalesce(max(${sponsors.displayOrder}) + 1, 0)`.as(
-                "display_order",
-              ),
-            createdAt: sql<Date>`now()`.as("created_at"),
-            updatedAt: sql<Date | null>`null`.as("updated_at"),
-          })
-          .from(sponsors)
-          .having(sql`count(*) < ${MAX_SPONSORS}`),
-      )
-      .returning({ id: sponsors.id });
+    // Counted and inserted under a table lock that conflicts with itself:
+    // two uploads at once cannot both see eleven sponsors and make
+    // thirteen. Readers of the public page do not wait for it.
+    [inserted] = await withRowLock<[{ id: string }[]]>(
+      (executor) =>
+        executor.execute(
+          sql`lock table ${sponsors} in share row exclusive mode`,
+        ),
+      (executor) => [
+        executor
+          .insert(sponsors)
+          .select(
+            executor
+              // Insert from select needs every column, in table order.
+              .select({
+                id: sql<string>`gen_random_uuid()`.as("id"),
+                name: sql<string>`${parsed.data.name}`.as("name"),
+                objectKey: sql<string>`${objectKey}`.as("object_key"),
+                websiteUrl: sql<string | null>`${parsed.data.websiteUrl}`.as(
+                  "website_url",
+                ),
+                displayOrder:
+                  sql<number>`coalesce(max(${sponsors.displayOrder}) + 1, 0)`.as(
+                    "display_order",
+                  ),
+                createdAt: sql<Date>`now()`.as("created_at"),
+                updatedAt: sql<Date | null>`null`.as("updated_at"),
+              })
+              .from(sponsors)
+              .having(sql`count(*) < ${MAX_SPONSORS}`),
+          )
+          .returning({ id: sponsors.id }),
+      ],
+    );
   } catch (error) {
     await storage.delete(objectKey).catch(() => undefined);
     throw error;
