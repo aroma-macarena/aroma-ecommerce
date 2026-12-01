@@ -81,22 +81,45 @@ Product images are stored as `products/{productId}/{uuid}.{webp|jpg|png}`. The d
 
 ## Scripts
 
-| Command            | Action                                     |
-| ------------------ | ------------------------------------------ |
-| `pnpm dev`         | Start development server                   |
-| `pnpm build`       | Production build                           |
-| `pnpm start`       | Start production server                    |
-| `pnpm lint`        | Run ESLint                                 |
-| `pnpm typecheck`   | Type-check without emitting                |
-| `pnpm test`        | Run tests (watch mode in a terminal)       |
-| `pnpm test:ci`     | Run tests once, as in CI                   |
-| `pnpm test:e2e`    | Build and run the end-to-end suite         |
-| `pnpm test:e2e:ui` | Open Playwright's UI on the last E2E build |
-| `pnpm db:generate` | Generate Drizzle migrations                |
-| `pnpm db:migrate`  | Apply pending migrations                   |
-| `pnpm db:check`    | Validate migration consistency             |
-| `pnpm db:studio`   | Open Drizzle Studio                        |
-| `pnpm db:seed`     | Seed the database (⚠ destructive)          |
+| Command               | Action                                     |
+| --------------------- | ------------------------------------------ |
+| `pnpm dev`            | Start development server                   |
+| `pnpm build`          | Production build                           |
+| `pnpm start`          | Start production server                    |
+| `pnpm lint`           | Run ESLint                                 |
+| `pnpm typecheck`      | Type-check without emitting                |
+| `pnpm test`           | Run tests (watch mode in a terminal)       |
+| `pnpm test:ci`        | Run tests once, as in CI                   |
+| `pnpm test:e2e`       | Build and run the end-to-end suite         |
+| `pnpm test:e2e:ui`    | Open Playwright's UI on the last E2E build |
+| `pnpm db:generate`    | Generate Drizzle migrations                |
+| `pnpm db:migrate`     | Apply pending migrations                   |
+| `pnpm db:check`       | Validate migration consistency             |
+| `pnpm db:studio`      | Open Drizzle Studio                        |
+| `pnpm db:seed`        | Seed the database (⚠ destructive)          |
+| `pnpm package:cpanel` | Build `aroma-cpanel.tar.gz` for cPanel     |
+
+## Deploying to cPanel
+
+The site needs a Node.js server, so the host must offer «Setup Node.js App»
+with Node.js 20.9 or later. Build on your machine, not on the host: `next
+build` needs more memory than shared hosting allows.
+
+1. Create `.env.production.local` with the production values of every
+   `NEXT_PUBLIC_*` variable in `.env.example`. They are fixed at build time,
+   so the panel cannot change them later; rebuild after changing one.
+2. Run `pnpm package:cpanel`. It builds a self-contained server and packs it
+   into `aroma-cpanel.tar.gz`, without any `.env` file.
+3. Upload the archive to the application folder and extract it there. Its
+   `node_modules` uses symlinks: extract with cPanel's File Manager or
+   `tar -xzf` in its terminal, not a tool that drops them.
+4. In «Setup Node.js App», choose the same major Node.js version you build
+   with, set the startup file to `server.js` and add the server variables:
+   `DATABASE_URL`, `CLERK_SECRET_KEY`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`,
+   `R2_SECRET_ACCESS_KEY`, `R2_BUCKET` and `ALLIANCE_SUPPORT_WHATSAPP`.
+   Restart the application after each change.
+5. Apply pending migrations from your machine, against the production
+   database: `pnpm db:migrate`.
 
 ## Testing
 

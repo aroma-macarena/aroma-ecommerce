@@ -33,3 +33,7 @@ next-env.d.ts
 playwright-report
 test-results
 blob-report
+
+# cPanel package (pnpm package:cpanel)
+.next-cpanel
+aroma-cpanel.tar.gz
