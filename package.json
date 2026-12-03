@@ -21,7 +21,8 @@
     "db:check": "drizzle-kit check",
     "db:studio": "drizzle-kit studio",
     "db:seed": "tsx src/db/seed.ts",
-    "map:build": "tsx scripts/build-territory-map.ts"
+    "map:build": "tsx scripts/build-territory-map.ts",
+    "package:cpanel": "tsx scripts/package-cpanel.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
