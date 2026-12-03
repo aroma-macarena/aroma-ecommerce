@@ -5,7 +5,6 @@ coverage
 drizzle/meta
 pnpm-lock.yaml
 .next-e2e
-.next-cpanel
 aroma-cpanel.tar.gz
 playwright-report
 test-results

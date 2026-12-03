@@ -110,9 +110,10 @@ build` needs more memory than shared hosting allows.
    so the panel cannot change them later; rebuild after changing one.
 2. Run `pnpm package:cpanel`. It builds a self-contained server and packs it
    into `aroma-cpanel.tar.gz`, without any `.env` file.
-3. Upload the archive to the application folder and extract it there. Its
-   `node_modules` uses symlinks: extract with cPanel's File Manager or
-   `tar -xzf` in its terminal, not a tool that drops them.
+3. Upload the archive to the application folder and extract it there, with
+   cPanel's File Manager or `tar -xzf` in its terminal. Do not run «Run NPM
+   Install»: the package brings its own flat `node_modules`, without the
+   symlinks of pnpm's layout, which cPanel's Node.js runner does not follow.
 4. In «Setup Node.js App», choose the same major Node.js version you build
    with, set the startup file to `server.js` and add the server variables:
    `DATABASE_URL`, `CLERK_SECRET_KEY`, `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`,
