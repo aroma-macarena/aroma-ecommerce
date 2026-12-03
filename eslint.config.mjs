@@ -20,7 +20,6 @@ const eslintConfig = defineConfig([
   globalIgnores([
     ".next/**",
     ".next-e2e/**",
-    ".next-cpanel/**",
     "playwright-report/**",
     "test-results/**",
     "out/**",
